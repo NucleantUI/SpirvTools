@@ -126,11 +126,18 @@ def package(work_dir: Path, build_dir: Path) -> Path:
     stage = work_dir / "stage-macos"
     if stage.exists():
         shutil.rmtree(stage)
+    # Everything in a CSpirvTools/ folder of Headers/, none of it at the root:
+    # Xcode copies every library xcframework's Headers/ into the one
+    # $(BUILT_PRODUCTS_DIR)/include/, where a root module.modulemap collides
+    # with any other xcframework's (wgpu_native's, in NucleantVulkan). Clang
+    # still finds the module map for `import CSpirvTools` in the folder named
+    # after the module.
     include = stage / "include"
-    (include / "spirv-tools").mkdir(parents=True)
+    headers = include / "CSpirvTools"
+    (headers / "spirv-tools").mkdir(parents=True)
     shutil.copy2(work_dir / "SPIRV-Tools" / "include" / "spirv-tools" / "libspirv.h",
-                 include / "spirv-tools" / "libspirv.h")
-    (include / "module.modulemap").write_text(MODULEMAP)
+                 headers / "spirv-tools" / "libspirv.h")
+    (headers / "module.modulemap").write_text(MODULEMAP)
 
     archives = []
     for archive in LIBRARIES.values():

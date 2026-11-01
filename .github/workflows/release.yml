@@ -3,7 +3,9 @@
 #   1. check     the version is X.Y.Z, and the run is on master;
 #   2. build     builds SPIRV-Tools from source on a Mac
 #                (scripts/build_spirv_tools.py) and tests the package against
-#                it; the archive, CSpirvTools.xcframework.zip, as an artifact;
+#                it, with SwiftPM and in an Xcode build next to another
+#                library xcframework (scripts/check_xcode_build.py); the
+#                archive, CSpirvTools.xcframework.zip, as an artifact;
 #   3. release   makes the release commit on top of master, the commit it ran
 #                on: Package.swift's `releasedCSpirvTools` filled in with the
 #                archive's URL on this release and its checksum (from
@@ -75,6 +77,10 @@ jobs:
           echo "$HOME/Library/Developer/Toolchains/${release}.xctoolchain/usr/bin" >> "$GITHUB_PATH"
       - name: Test against it
         run: SPIRV_TOOLS_ARTIFACTS=1 swift test
+      # Xcode copies each library xcframework's Headers/ into one include/:
+      # CSpirvTools' must not collide with another's module.modulemap.
+      - name: Xcode build next to another xcframework
+        run: uv run scripts/check_xcode_build.py
 
   release:
     needs: build

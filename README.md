@@ -33,7 +33,15 @@ line tools):
 ```sh
 uv run scripts/build_spirv_tools.py        # -> Artifacts/CSpirvTools.xcframework.zip
 SPIRV_TOOLS_ARTIFACTS=1 swift test         # against it, instead of the release's
+uv run scripts/check_xcode_build.py        # and in an Xcode build for macOS
 ```
+
+The xcframework keeps its headers and module map in a `CSpirvTools/` folder of
+`Headers/`, not at its root: Xcode copies every library xcframework's headers
+into one `include/` folder, where a root `module.modulemap` collides with
+another xcframework's (NucleantVulkan's `wgpu_native.xcframework` has one).
+`check_xcode_build.py` builds a package with Xcode that links CSpirvTools next
+to such an xcframework.
 
 SPIRV-Tools and SPIRV-Headers are cloned at one Vulkan SDK tag (`SDK_REF` in the
 script) into `scripts/.work`, so repeated runs are incremental.

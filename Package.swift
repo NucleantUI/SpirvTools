@@ -6,13 +6,18 @@ import PackageDescription
 /// Whether this build is for macOS, the one platform SPIRV-Tools is prebuilt
 /// for so far. Package.swift is compiled by the *host* toolchain even when
 /// cross-compiling, so `#if os(...)` only ever describes the host: an
-/// Android or wasm build from a Mac opts out through the environment, as in
+/// Android build from a Mac opts out through the environment, as in
 /// NucleantSkia and NucleantVulkan. Elsewhere `SpirvContext` compiles without
 /// SPIRV-Tools and throws when it is used.
+///
+/// A wasm build (`WASM_BUILD=1`) keeps it: the wasm target never links it —
+/// its dependency is for macOS alone — but the build also makes tools for
+/// the Mac it runs on, such as PyShader's `pyshaderc` for its build plugin,
+/// and those are macOS builds of this package.
 let buildsForMac: Bool = {
 #if os(macOS)
     let env = ProcessInfo.processInfo.environment
-    return env["SWIFT_ANDROID_HOME"] == nil && env["ANDROID_BUILD"] == nil && env["WASM_BUILD"] != "1"
+    return env["SWIFT_ANDROID_HOME"] == nil && env["ANDROID_BUILD"] == nil
 #else
     return false
 #endif

@@ -11,7 +11,9 @@
 #                archive's URL on this release and its checksum (from
 #                `swift package compute-checksum`, which a url binary target
 #                must carry). Then tags it with the version, publishes the
-#                GitHub release with the archive, and pushes the commit to
+#                GitHub release with the archive — its notes what every pull
+#                request merged since the last release said
+#                (scripts/release_notes.py) — and pushes the commit to
 #                master — last, so master never names an archive that is not
 #                up yet. A version already released is re-released: its
 #                release and tag are replaced — only now, with everything
@@ -35,6 +37,8 @@ on:
 
 permissions:
   contents: write
+  # The release's notes are read from the pull requests it holds.
+  pull-requests: read
 
 env:
   TAG: ${{ inputs.version }}
@@ -149,6 +153,12 @@ jobs:
               print(f"{name}: " + (", ".join(t["url"] for t in binaries) or "no binary target"))
           EOF
           rm *.json
+      # Before anything is replaced or published: a release is not made
+      # with notes that could not be written.
+      - name: Release notes
+        run: |
+          python3 scripts/release_notes.py "$TAG" --head "$GITHUB_SHA" > notes.md
+          cat notes.md
       - name: Tag and publish
         run: |
           # Master as the run found it: the release commit goes on top of it,
@@ -165,7 +175,7 @@ jobs:
           # A draft until the archive is up, so nobody resolves a release
           # that is missing it.
           gh release create "$TAG" dist/CSpirvTools.xcframework.zip --verify-tag --draft --title "$TAG" \
-            --notes "SPIRV-Tools prebuilt for macOS (arm64 + x86_64): static libraries and the C API."
+            --notes-file notes.md
           gh release edit "$TAG" --draft=false
           # Master builds from this release from now on.
           git push origin HEAD:refs/heads/master

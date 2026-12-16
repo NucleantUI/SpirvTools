@@ -28,8 +28,8 @@ let buildsForMac: Bool = {
 /// to master with the release, so master and the release's tag build from
 /// the same archive. nil only before the first release.
 let releasedCSpirvTools: (url: String, checksum: String)? = (
-    url: "https://github.com/NucleantUI/SpirvTools/releases/download/0.0.1/CSpirvTools.xcframework.zip",
-    checksum: "174e598ffde2e0c466b70d5505b22b6484318aa76ef04e237f1a083365326a5c"
+    url: "https://github.com/NucleantUI/SpirvTools/releases/download/0.0.2/CSpirvTools.xcframework.zip",
+    checksum: "717f8a38a0acb45e178d29dd04e0fa0954f375b7939d7d7ebce47d6f4209194c"
 )
 
 /// SPIRV-Tools' static libraries and C API (spirv-tools/libspirv.h), as the

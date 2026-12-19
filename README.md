@@ -2,7 +2,7 @@
 
 [SPIRV-Tools](https://github.com/KhronosGroup/SPIRV-Tools) in Swift: the validator,
 disassembler, assembler and optimizer, in process, through SPIRV-Tools' C API.
-PyShader's `pyshaderc` and the `claude-spirv-tools` plugin use it.
+PySpirv's `pyspirvc` and the `claude-spirv-tools` plugin use it.
 
 ```swift
 .package(url: "https://github.com/NucleantUI/SpirvTools.git", .upToNextMinor(from: "0.0.1")),

@@ -13,7 +13,7 @@ $(BUILT_PRODUCTS_DIR)/include/, so two that both have a module.modulemap at
 the root of Headers/ fail the build before anything compiles ("Multiple
 commands produce '…/include/module.modulemap'"). NucleantVulkan's
 wgpu_native.xcframework has one there, and an app that draws with
-NucleantUI and compiles its shaders with PyShader links both. The other
+NucleantUI and compiles its shaders with PySpirv links both. The other
 xcframework here, COther, is shaped like wgpu_native's; `swift build` copies
 no headers, so only an Xcode build shows the collision.
 

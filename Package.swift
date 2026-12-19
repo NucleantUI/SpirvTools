@@ -12,7 +12,7 @@ import PackageDescription
 ///
 /// A wasm build (`WASM_BUILD=1`) keeps it: the wasm target never links it —
 /// its dependency is for macOS alone — but the build also makes tools for
-/// the Mac it runs on, such as PyShader's `pyshaderc` for its build plugin,
+/// the Mac it runs on, such as PySpirv's `pyspirvc` for its build plugin,
 /// and those are macOS builds of this package.
 let buildsForMac: Bool = {
 #if os(macOS)

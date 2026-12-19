@@ -15,7 +15,7 @@ public struct SpirvTargetEnvironment: Sendable, CustomStringConvertible {
     /// The name, as `--target-env` spells it.
     public let description: String
 
-    /// Vulkan 1.0, what PyShader's modules are written for.
+    /// Vulkan 1.0, what PySpirv's modules are written for.
     public static let vulkan1_0 = SpirvTargetEnvironment(validName: "vulkan1.0")
 
     /// A name the platform's `init?(name:)` has accepted.
